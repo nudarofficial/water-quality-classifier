@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" font-family="Arial, sans-serif">
+<rect width="720" height="440" fill="#ffffff"/>
+<text x="360.0" y="28" text-anchor="middle" font-size="17" fill="#1F2A33">Water samples: turbidity vs total dissolved solids</text>
+<line x1="80.0" y1="50" x2="80.0" y2="370" stroke="#ececec"/>
+<text x="80.0" y="390" text-anchor="middle" font-size="12" fill="#555">0</text>
+<line x1="173.8" y1="50" x2="173.8" y2="370" stroke="#ececec"/>
+<text x="173.8" y="390" text-anchor="middle" font-size="12" fill="#555">2</text>
+<line x1="267.7" y1="50" x2="267.7" y2="370" stroke="#ececec"/>
+<text x="267.7" y="390" text-anchor="middle" font-size="12" fill="#555">4</text>
+<line x1="361.5" y1="50" x2="361.5" y2="370" stroke="#ececec"/>
+<text x="361.5" y="390" text-anchor="middle" font-size="12" fill="#555">6</text>
+<line x1="455.4" y1="50" x2="455.4" y2="370" stroke="#ececec"/>
+<text x="455.4" y="390" text-anchor="middle" font-size="12" fill="#555">8</text>
+<line x1="549.2" y1="50" x2="549.2" y2="370" stroke="#ececec"/>
+<text x="549.2" y="390" text-anchor="middle" font-size="12" fill="#555">10</text>
+<line x1="643.1" y1="50" x2="643.1" y2="370" stroke="#ececec"/>
+<text x="643.1" y="390" text-anchor="middle" font-size="12" fill="#555">12</text>
+<line x1="80" y1="370.0" x2="690" y2="370.0" stroke="#ececec"/>
+<text x="70" y="374.0" text-anchor="end" font-size="12" fill="#555">0</text>
+<line x1="80" y1="330.0" x2="690" y2="330.0" stroke="#ececec"/>
+<text x="70" y="334.0" text-anchor="end" font-size="12" fill="#555">200</text>
+<line x1="80" y1="290.0" x2="690" y2="290.0" stroke="#ececec"/>
+<text x="70" y="294.0" text-anchor="end" font-size="12" fill="#555">400</text>
+<line x1="80" y1="250.0" x2="690" y2="250.0" stroke="#ececec"/>
+<text x="70" y="254.0" text-anchor="end" font-size="12" fill="#555">600</text>
+<line x1="80" y1="210.0" x2="690" y2="210.0" stroke="#ececec"/>
+<text x="70" y="214.0" text-anchor="end" font-size="12" fill="#555">800</text>
+<line x1="80" y1="170.0" x2="690" y2="170.0" stroke="#ececec"/>
+<text x="70" y="174.0" text-anchor="end" font-size="12" fill="#555">1000</text>
+<line x1="80" y1="130.0" x2="690" y2="130.0" stroke="#ececec"/>
+<text x="70" y="134.0" text-anchor="end" font-size="12" fill="#555">1200</text>
+<line x1="80" y1="90.0" x2="690" y2="90.0" stroke="#ececec"/>
+<text x="70" y="94.0" text-anchor="end" font-size="12" fill="#555">1400</text>
+<line x1="80" y1="50.0" x2="690" y2="50.0" stroke="#ececec"/>
+<text x="70" y="54.0" text-anchor="end" font-size="12" fill="#555">1600</text>
+<rect x="80" y="50" width="610" height="320" fill="none" stroke="#999"/>
+<text x="385.0" y="415" text-anchor="middle" font-size="13" fill="#333">Turbidity (NTU)</text>
+<text x="22" y="210.0" text-anchor="middle" font-size="13" fill="#333" transform="rotate(-90 22 210.0)">TDS (mg/L)</text>
+<circle cx="103.5" cy="320.0" r="6" fill="#2E9E6A" fill-opacity="0.9"/>
+<circle cx="126.9" cy="310.0" r="6" fill="#2E9E6A" fill-opacity="0.9"/>
+<circle cx="117.5" cy="330.0" r="6" fill="#2E9E6A" fill-opacity="0.9"/>
+<circle cx="150.4" cy="300.0" r="6" fill="#2E9E6A" fill-opacity="0.9"/>
+<circle cx="173.8" cy="290.0" r="6" fill="#2E9E6A" fill-opacity="0.9"/>
+<circle cx="94.1" cy="340.0" r="6" fill="#2E9E6A" fill-opacity="0.9"/>
+<circle cx="136.3" cy="314.0" r="6" fill="#2E9E6A" fill-opacity="0.9"/>
+<circle cx="197.3" cy="280.0" r="6" fill="#2E9E6A" fill-opacity="0.9"/>
+<circle cx="112.8" cy="306.0" r="6" fill="#2E9E6A" fill-opacity="0.9"/>
+<circle cx="164.5" cy="294.0" r="6" fill="#2E9E6A" fill-opacity="0.9"/>
+<circle cx="183.2" cy="270.0" r="6" fill="#2E9E6A" fill-opacity="0.9"/>
+<circle cx="122.2" cy="326.0" r="6" fill="#2E9E6A" fill-opacity="0.9"/>
+<circle cx="220.8" cy="260.0" r="6" fill="#2E9E6A" fill-opacity="0.9"/>
+<circle cx="131.6" cy="318.0" r="6" fill="#2E9E6A" fill-opacity="0.9"/>
+<circle cx="155.1" cy="286.0" r="6" fill="#2E9E6A" fill-opacity="0.9"/>
+<circle cx="361.5" cy="190.0" r="6" fill="#C8553D" fill-opacity="0.9"/>
+<circle cx="314.6" cy="210.0" r="6" fill="#C8553D" fill-opacity="0.9"/>
+<circle cx="455.4" cy="150.0" r="6" fill="#C8553D" fill-opacity="0.9"/>
+<circle cx="431.9" cy="180.0" r="6" fill="#C8553D" fill-opacity="0.9"/>
+<circle cx="291.2" cy="230.0" r="6" fill="#C8553D" fill-opacity="0.9"/>
+<circle cx="385.0" cy="130.0" r="6" fill="#C8553D" fill-opacity="0.9"/>
+<circle cx="502.3" cy="110.0" r="6" fill="#C8553D" fill-opacity="0.9"/>
+<circle cx="549.2" cy="170.0" r="6" fill="#C8553D" fill-opacity="0.9"/>
+<circle cx="305.2" cy="200.0" r="6" fill="#C8553D" fill-opacity="0.9"/>
+<circle cx="408.5" cy="240.0" r="6" fill="#C8553D" fill-opacity="0.9"/>
+<circle cx="643.1" cy="70.0" r="6" fill="#C8553D" fill-opacity="0.9"/>
+<circle cx="338.1" cy="220.0" r="6" fill="#C8553D" fill-opacity="0.9"/>
+<circle cx="478.8" cy="160.0" r="6" fill="#C8553D" fill-opacity="0.9"/>
+<circle cx="399.1" cy="190.0" r="6" fill="#C8553D" fill-opacity="0.9"/>
+<circle cx="525.8" cy="90.0" r="6" fill="#C8553D" fill-opacity="0.9"/>
+<circle cx="102" cy="72" r="6" fill="#2E9E6A"/>
+<text x="114" y="76" font-size="13" fill="#333">Safe</text>
+<circle cx="102" cy="94" r="6" fill="#C8553D"/>
+<text x="114" y="98" font-size="13" fill="#333">Not Safe</text>
+</svg>
