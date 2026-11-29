@@ -35,3 +35,12 @@ def test_example_predictions():
     X, Y = load_data()
     model, *_ = train_model(X, Y)
     assert classify(model, EXAMPLE_SAMPLES) == ["Safe", "Not Safe", "Safe"]
+
+
+def test_chart_has_one_point_per_sample():
+    from plot_samples import build_svg
+
+    X, Y = load_data()
+    svg = build_svg(X, Y)
+    assert svg.startswith("<svg") and svg.rstrip().endswith("</svg>")
+    assert svg.count("<circle") == len(X) + 2  # 30 points + 2 legend markers
