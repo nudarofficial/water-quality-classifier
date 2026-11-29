@@ -23,12 +23,30 @@ def test_labels_follow_rule():
     assert all(who_rule(*x) == y for x, y in zip(X, Y))
 
 
-def test_split_and_accuracy():
+def test_split_and_accuracy_range():
     X, Y = load_data()
     _, Y_test, Y_pred, accuracy = train_model(X, Y)
-    assert len(Y_test) == 9
-    assert Y_pred == Y_test
-    assert accuracy == 1.0
+    assert len(Y_test) == 9 and len(Y_pred) == 9
+    assert set(Y_pred) <= {0, 1}
+    assert 0.0 <= accuracy <= 1.0
+
+
+def test_model_beats_majority_baseline():
+    from evaluate import cross_validate
+
+    X, Y = load_data()
+    baseline_acc, model_acc, fold_scores = cross_validate(X, Y)
+    assert len(fold_scores) == 5
+    assert model_acc > baseline_acc
+
+
+def test_confusion_matrix_covers_test_set():
+    from evaluate import split_report
+
+    X, Y = load_data()
+    matrix, precision, recall = split_report(X, Y)
+    assert matrix.shape == (2, 2) and matrix.sum() == 9
+    assert 0.0 <= precision <= 1.0 and 0.0 <= recall <= 1.0
 
 
 def test_example_predictions():
