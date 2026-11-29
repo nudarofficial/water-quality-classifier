@@ -5,6 +5,9 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-GaussianNB-orange)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
+> [!NOTE]
+> **The dataset is synthetic and rule-labelled.** The 30 samples were created for this project and labelled with fixed WHO-based limits. The model's perfect scores show that the workflow runs correctly. They do **not** show real-world predictive performance. See [Why machine learning if a rule exists?](#why-machine-learning-if-a-rule-exists) and [Limitations](#limitations).
+
 A small, readable **machine learning project** that classifies drinking water samples as **Safe** or **Not Safe** from three common water quality measurements: **pH**, **turbidity** and **total dissolved solids (TDS)**. It uses a **Gaussian Naive Bayes** classifier from **scikit-learn** and runs in seconds.
 
 The project shows the full supervised learning workflow on one small dataset: load the data, split it into training and test sets, train the model, measure accuracy, and predict new samples.
@@ -17,6 +20,7 @@ The project shows the full supervised learning workflow on one small dataset: lo
 - [Technologies](#technologies)
 - [Dataset](#dataset)
 - [Methodology](#methodology)
+- [Why machine learning if a rule exists?](#why-machine-learning-if-a-rule-exists)
 - [Results](#results)
 - [Installation](#installation)
 - [Usage](#usage)
@@ -34,12 +38,12 @@ Water testing compares measured values against acceptable limits. When many samp
 | Inputs (features) | pH, turbidity (NTU), TDS (mg/L) |
 | Output (label) | `1` = Safe, `0` = Not Safe |
 | Model | Gaussian Naive Bayes (`sklearn.naive_bayes.GaussianNB`) |
-| Evaluation | Accuracy on a held-out test set |
+| Evaluation | Held-out test accuracy, 5-fold cross-validation, majority-class baseline, confusion matrix, precision and recall |
 
 ## Technologies
 
 - **Python 3.10+**
-- **scikit-learn**: `GaussianNB`, `train_test_split`, `accuracy_score`
+- **scikit-learn**: `GaussianNB`, `train_test_split`, `StratifiedKFold`, `DummyClassifier` and standard metrics
 - **pytest** and **GitHub Actions**: automated tests
 
 ## Dataset
@@ -71,7 +75,8 @@ In this project, "Safe" means "acceptable on these three measurements". It is no
 2. **Split the data** with `train_test_split`: 70% training (21 samples), 30% test (9 samples), `random_state=42` so results repeat.
 3. **Train** a `GaussianNB` model. It learns how common each class is, plus the mean and variance of each feature within each class.
 4. **Evaluate** on the test set with `accuracy_score`.
-5. **Predict** new samples the model has never seen.
+5. **Check the evaluation more carefully** (`src/evaluate.py`): compare against a majority-class baseline, run 5-fold stratified cross-validation, and report a confusion matrix with precision and recall for the Not Safe class.
+6. **Predict** new samples the model has never seen.
 
 ### Why Gaussian Naive Bayes?
 
@@ -85,7 +90,15 @@ P(Class | Features) ∝ P(Class) × P(pH | Class) × P(Turbidity | Class) × P(T
 - **Gaussian:** it models each feature in each class as a normal (bell-shaped) distribution.
 - **Good fit here:** the features are continuous numbers on very different scales (pH around 7, TDS in the hundreds). Because each feature is modelled separately, no scaling is needed. A distance-based model such as KNN would need scaling first. It is also fast and works with small datasets.
 
+## Why machine learning if a rule exists?
+
+Because the labels come from three fixed limits, a simple `if` statement can classify this dataset perfectly. The model is not expected to beat that rule. The project is a clear, testable walkthrough of the supervised learning workflow on data where the correct answer is known, so every step can be checked.
+
+On real measurements, labels come from laboratory results rather than a formula, the classes overlap, and a model learned from data becomes useful. That is the setting this workflow is meant to prepare for.
+
 ## Results
+
+### Train and test split
 
 Output of `python src/water_quality_classifier.py` (scikit-learn 1.9.1):
 
@@ -103,6 +116,29 @@ Sample 3: pH=8.1, Turbidity=2.8 NTU, TDS=480 mg/L -> Safe
 - **Test accuracy: 100% (9 of 9 test samples correct).** The test set had 3 Safe and 6 Not Safe samples.
 - **Why so high:** the two classes are clearly separated in this dataset. For example, Safe samples have turbidity from 0.3 to 3.0 NTU, while Not Safe samples range from 4.5 to 12.0 NTU (see the plot above). Treat this as a demonstration on clean synthetic data, not as expected performance on real measurements.
 - **New samples:** all three predictions agree with the labelling rule, including sample 3, which sits close to the pH limit.
+
+### Careful evaluation
+
+Output of `python src/evaluate.py`:
+
+```text
+5-fold stratified cross-validation (30 samples, 6 per fold)
+  Baseline (always 'most frequent'): 0.50
+  Gaussian Naive Bayes:              1.00
+  Accuracy per fold: [1.0, 1.0, 1.0, 1.0, 1.0]
+
+70/30 test split (9 samples)
+  Confusion matrix (rows = actual, columns = predicted)
+                 Not Safe  Safe
+    Not Safe            6     0
+    Safe                0     3
+  Not Safe precision: 1.00
+  Not Safe recall:    1.00  (share of unsafe samples caught)
+```
+
+- **Baseline:** always predicting one class scores 50%, because the dataset is balanced (15 Safe, 15 Not Safe). Any useful model has to beat this.
+- **Cross-validation:** the model scores 100% on every fold, so the result does not depend on one lucky split. This is expected on rule-labelled, well-separated data.
+- **Why recall on Not Safe matters:** the costly mistake is calling unsafe water "Safe". Not Safe recall measures how many unsafe samples are caught. On real data this, not overall accuracy, would be the main number to watch.
 
 ## Installation
 
@@ -132,6 +168,12 @@ The last line of the output gives the verdict:
 
 ```text
 Sample 1: pH=6, Turbidity=4.5 NTU, TDS=700 mg/L -> Not Safe
+```
+
+Run the careful evaluation (baseline, cross-validation, confusion matrix):
+
+```bash
+python src/evaluate.py
 ```
 
 Regenerate the dataset plot:
@@ -166,9 +208,10 @@ water-quality-classifier/
 │   └── water_samples.csv          # 30 labelled samples
 ├── src/
 │   ├── water_quality_classifier.py  # load, train, evaluate, predict
+│   ├── evaluate.py                # baseline, cross-validation, confusion matrix
 │   └── plot_samples.py            # dataset scatter plot (SVG, no extra libraries)
 ├── tests/
-│   └── test_classifier.py         # dataset, accuracy and prediction tests
+│   └── test_classifier.py         # dataset, evaluation and prediction tests
 ├── assets/
 │   └── samples_scatter.svg
 ├── .github/workflows/tests.yml    # CI: runs tests on every push
@@ -179,7 +222,7 @@ water-quality-classifier/
 
 ## Limitations
 
-- The dataset is **small (30 samples) and synthetic**, so the 100% accuracy does not show how the model would do on real data.
+- The dataset is **small (30 samples), synthetic and labelled by a fixed rule**, so the perfect scores do not show how the model would do on real data.
 - Only three features are used. Real water safety also depends on bacteria, heavy metals, nitrates and other contaminants.
 - Naive Bayes assumes the features are independent and normally distributed within each class. Real water chemistry may not follow these assumptions.
 - This is a learning and demonstration project, **not a substitute for laboratory water testing**.
@@ -187,7 +230,3 @@ water-quality-classifier/
 ## License
 
 Released under the [MIT License](LICENSE).
-
----
-
-**Keywords:** water quality classification, water potability prediction, Gaussian Naive Bayes, Naive Bayes classifier, scikit-learn, supervised learning, binary classification, machine learning project in Python, pH, turbidity, TDS, environmental data science.
