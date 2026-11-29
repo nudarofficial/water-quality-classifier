@@ -9,7 +9,7 @@ A small, readable **machine learning project** that classifies drinking water sa
 
 The project shows the full supervised learning workflow on one small dataset: load the data, split it into training and test sets, train the model, measure accuracy, and predict new samples.
 
-![Water samples plotted by turbidity and TDS, coloured Safe or Not Safe](assets/samples_scatter.png)
+![Scatter plot of the 30 water samples: turbidity on the x-axis, TDS on the y-axis, Safe in green and Not Safe in red](assets/samples_scatter.svg)
 
 ## Contents
 
@@ -40,7 +40,6 @@ Water testing compares measured values against acceptable limits. When many samp
 
 - **Python 3.10+**
 - **scikit-learn**: `GaussianNB`, `train_test_split`, `accuracy_score`
-- **matplotlib**: dataset plot (optional)
 - **pytest** and **GitHub Actions**: automated tests
 
 ## Dataset
@@ -167,11 +166,11 @@ water-quality-classifier/
 │   └── water_samples.csv          # 30 labelled samples
 ├── src/
 │   ├── water_quality_classifier.py  # load, train, evaluate, predict
-│   └── plot_samples.py            # dataset scatter plot
+│   └── plot_samples.py            # dataset scatter plot (SVG, no extra libraries)
 ├── tests/
 │   └── test_classifier.py         # dataset, accuracy and prediction tests
 ├── assets/
-│   └── samples_scatter.png
+│   └── samples_scatter.svg
 ├── .github/workflows/tests.yml    # CI: runs tests on every push
 ├── requirements.txt
 ├── LICENSE
